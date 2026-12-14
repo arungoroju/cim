@@ -1,0 +1,39 @@
+
+hello_module.hello:
+  path: '/hello'
+  defaults:
+    _controller: '\Drupal\hello_module\Controller\HelloController::content'
+    _title: 'Hello Page'
+  requirements:
+    _permission: 'access content'
+
+hello_module.employee_form:
+  path: '/employee-registration'
+  defaults:
+    _form: '\Drupal\hello_module\Form\EmployeeForm'
+    _title: 'Employee Registration'
+  requirements:
+    _permission: 'access content'
+
+hello_module.employee_list:
+  path: '/employee-list'
+  defaults:
+    _controller: '\Drupal\hello_module\Controller\EmployeeController::list'
+    _title: 'Employee List'
+  requirements:
+    _permission: 'access content'
+hello_module.employee_delete:
+  path: '/employee/{id}/delete'
+  defaults:
+    _form: '\Drupal\hello_module\Form\EmployeeDeleteForm'
+    _title: 'Delete Employee'
+  requirements:
+    _permission: 'access content'
+    id: '\d+'
+hello_module.employee_api:
+  path: '/api/employees'
+  defaults:
+    _controller: '\Drupal\hello_module\Controller\EmployeeApiController::getEmployees'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]

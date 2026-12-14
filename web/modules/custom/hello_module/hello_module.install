@@ -1,0 +1,41 @@
+
+<?php
+
+/**
+ * Implements hook_schema().
+ */
+function hello_module_schema() {
+  $schema['employee_details'] = [
+    'description' => 'Stores employee registration details.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'name' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'email' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  return $schema;
+}
+/**
+ * Create the employee details table.
+ */
+function hello_module_update_10001() {
+  $schema = \Drupal::database()->schema();
+
+  if (!$schema->tableExists('employee_details')) {
+    $schema->createTable('employee_details', hello_module_schema()['employee_details']);
+  }
+}
